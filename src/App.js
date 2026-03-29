@@ -6,6 +6,7 @@ import "./App.css";
 
 const App = () => {
   const [products, setProducts] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")
@@ -13,11 +14,15 @@ const App = () => {
       .then(data => setProducts(data));
   }, []);
 
+  const filteredProducts = products.filter((product) =>
+    product.title.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div>
-      <Header />
+      <Header setSearch={setSearch} />
       <h1>Products</h1>
-      <ProductGrid products={products} />
+      <ProductGrid products={filteredProducts} />
       <Footer />
     </div>
   );
